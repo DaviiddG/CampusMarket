@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# CampusMarket
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketplace para la comunidad universitaria: los estudiantes emprendedores publican sus productos y los demás los descubren, preguntan por chat y hacen pedidos.
 
-Currently, two official plugins are available:
+**[Ver la aplicación](https://campus-market-ten-xi.vercel.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Feed de productos](docs/screenshots/inicio.png)
 
-## React Compiler
+| Chat en tiempo real | Perfil del emprendedor |
+|---|---|
+| ![Chat](docs/screenshots/chat.png) | ![Perfil](docs/screenshots/perfil.png) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<p>
+  <img src="docs/screenshots/inicio-movil.png" width="31%" alt="Feed en el celular">
+  <img src="docs/screenshots/buscar.png" width="31%" alt="Búsqueda en el celular">
+  <img src="docs/screenshots/publicar.png" width="31%" alt="Publicar un producto en el celular">
+</p>
 
-## Expanding the ESLint configuration
+*Capturas con datos de ejemplo.*
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Funcionalidades
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Publicaciones** con foto, precio y categoría; me gusta, comentarios y guardados.
+- **Chat en tiempo real** entre comprador y vendedor.
+- **Pedidos**: el comprador elige punto de encuentro y medio de pago; el vendedor actualiza el estado.
+- **Reseñas** con calificación y foto.
+- **Notificaciones** en vivo, seguidores y búsqueda de negocios.
+- **Roles** de usuario, emprendedor y administrador, con panel de administración.
+- **Recorrido guiado** para usuarios nuevos y diseño adaptado a celular y escritorio.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tecnologías
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Parte | Herramientas |
+|---|---|
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, Motion, React Router |
+| Backend | Supabase: PostgreSQL, Auth, Realtime y Storage |
+| Seguridad | Row Level Security en la base de datos y cabeceras CSP |
+| Despliegue | Vercel |
+
+## Estructura
+
+```
+src/
+├── pages/        pantallas (feed, perfil, chat, pedidos, administración…)
+├── components/   componentes por área: chat, home, layout, ui
+├── contexts/     estado global: sesión, feed, notificaciones y recorrido
+├── hooks/        autenticación y chat en tiempo real
+└── lib/          cliente de Supabase y utilidades
+supabase/sql/     tablas y políticas de seguridad
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Cómo ejecutarlo
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Necesitas Node.js 20 o superior y un proyecto de Supabase.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/DaviiddG/CampusMarket.git
+cd CampusMarket
+npm install
+cp .env.example .env.local   # completa tus claves de Supabase
+npm run dev
 ```
+
+## Autor
+
+Oscar David González Ibáñez · [@DaviiddG](https://github.com/DaviiddG)
